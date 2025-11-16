@@ -1,0 +1,244 @@
+<!--
+Project: Yubaraj Karki - Personal Portfolio (single-file)
+Filename: yubaraj_karki_portfolio_index.html
+Instructions:
+1) Save this file as 'yubaraj_karki_portfolio_index.html' in a new folder.
+2) Put your profile photo in the same folder named: me.jpg
+3) Open the folder in Visual Studio Code and use Live Server (or open file in browser) to preview.
+4) You can edit text, swap colors, and replace images as you like.
+
+This is a single-file, responsive, simple + slightly animated personal website.
+-->
+
+<!doctype html>
+<html lang="ne">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Yubaraj Karki — Portfolio</title>
+  <meta name="description" content="Yubaraj Karki — Video editor, Coder, Designer. Class 11 student from Mapya Dudhkoshi." />
+  <style>
+    :root{
+      --bg:#0b0f1a; --card:#0f1724; --accent:#7c5cff; --muted:#9aa4bf; --glass:rgba(255,255,255,0.04);
+      --radius:14px; --glass-2:rgba(255,255,255,0.02);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial;color:#e6eef8;background:linear-gradient(180deg,var(--bg),#071026);-webkit-font-smoothing:antialiased}
+
+    /* page layout */
+    .container{max-width:1000px;margin:36px auto;padding:28px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;gap:16px;align-items:center}
+    .brand img{width:60px;height:60px;border-radius:12px;object-fit:cover;border:2px solid rgba(255,255,255,0.06)}
+    .brand h1{font-size:18px;margin:0}
+    nav a{color:var(--muted);text-decoration:none;margin-left:14px}
+    nav a:hover{color:var(--accent)}
+
+    /* hero */
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:28px;margin-top:22px}
+    .card{background:linear-gradient(180deg,var(--card),#071126);padding:24px;border-radius:var(--radius);box-shadow:0 6px 24px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)}
+
+    .intro h2{margin:0;font-size:28px}
+    .intro p{color:var(--muted);margin:10px 0 18px}
+    .badges{display:flex;gap:8px;flex-wrap:wrap}
+    .badge{background:var(--glass);padding:8px 12px;border-radius:999px;font-size:13px;color:var(--muted)}
+
+    .actions{display:flex;gap:12px;margin-top:12px}
+    .btn{padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:600}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),#5fd3ff);color:#081026}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.05);color:var(--muted)}
+
+    /* profile card */
+    .profile{display:flex;flex-direction:column;align-items:center;text-align:center;padding:18px;position:relative;overflow:hidden}
+    .profile img{width:180px;height:180px;border-radius:18px;object-fit:cover;border:6px solid rgba(255,255,255,0.03)}
+    .profile h3{margin:10px 0 4px}
+    .profile p{margin:0;color:var(--muted)}
+
+    /* simple stats */
+    .stats{display:flex;gap:12px;justify-content:center;margin-top:14px}
+    .stat{background:var(--glass-2);padding:10px 12px;border-radius:10px;color:var(--muted);font-size:13px}
+
+    /* sections */
+    section{margin-top:28px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .skill{padding:16px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent);border:1px solid rgba(255,255,255,0.02)}
+
+    /* portfolio */
+    .projects{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+    .project{border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#071627,transparent);padding:12px;border:1px solid rgba(255,255,255,0.03)}
+    .project h4{margin:6px 0}
+
+    footer{margin:36px 0;color:var(--muted);text-align:center}
+
+    /* small responsive */
+    @media (max-width:880px){.hero{grid-template-columns:1fr;}.profile img{width:140px;height:140px}}
+
+    /* subtle floating particles background */
+    .particle-wrap{position:fixed;inset:0;pointer-events:none;z-index:0}
+    .particle{position:absolute;border-radius:50%;opacity:0.06;mix-blend-mode:screen}
+
+    /* small entrance animations */
+    .fade-up{transform:translateY(18px);opacity:0;animation:fadeUp .7s ease forwards}
+    .fade-up.delay-1{animation-delay:.12s}
+    .fade-up.delay-2{animation-delay:.24s}
+    @keyframes fadeUp{to{transform:none;opacity:1}}
+
+    /* typing effect */
+    .typing{display:inline-block;border-right:2px solid rgba(255,255,255,0.12);padding-right:6px;margin-left:6px}
+
+    /* small hover */
+    .project:hover{transform:translateY(-6px);transition:all .25s ease}
+
+  </style>
+</head>
+<body>
+  <div class="particle-wrap" id="particles"></div>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <img src="/me.jpg" alt="Yubaraj Karki" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=200 height=200><rect width=100% height=100% fill=%2308141a/></svg>'">
+        <div>
+          <h1>Yubaraj Karki</h1>
+          <div style="font-size:13px;color:var(--muted)">Class 11 • Mapya, Dudhkoshi</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="hero">
+        <div class="card intro fade-up">
+          <h2>Hi — I'm <strong>Yubaraj</strong></h2>
+          <p>16 years old • Class 11 student — <span style="color:var(--accent)">Video editing, Coding, Cooking</span>
+          <span class="typing" id="typing"></span></p>
+
+          <div class="badges">
+            <span class="badge">Photography</span>
+            <span class="badge">Graphic Design</span>
+            <span class="badge">Reading</span>
+            <span class="badge">Writing</span>
+            <span class="badge">Gaming</span>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-primary" onclick="document.getElementById('portfolio').scrollIntoView({behavior:'smooth'})">View Work</button>
+            <button class="btn btn-ghost" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact Me</button>
+          </div>
+
+          <p style="color:var(--muted);margin-top:16px;font-size:14px">Future goal: Higher studies, become better at coding, video editing and design.</p>
+        </div>
+
+        <aside class="card profile fade-up delay-1">
+          <img src="me.jpg" alt="profile">
+          <h3>Yubaraj Karki</h3>
+          <p>Mapya Dudhkoshi Rural Municipality - 3 basa, Damku</p>
+          <div class="stats">
+            <div class="stat">Age: 16</div>
+            <div class="stat">Class: 11</div>
+            <div class="stat">Hobbies: 3+</div>
+          </div>
+        </aside>
+      </div>
+
+      <section id="about" class="card fade-up delay-2">
+        <h3>About me</h3>
+        <p style="color:var(--muted)">Photography, Graphic design, Reading books, Writing, Gaming — I love learning new tools for editing and coding. I build short video edits, small web projects and design graphics as practice.</p>
+      </section>
+
+      <section id="skills">
+        <h3>Skills & Hobbies</h3>
+        <div class="grid-3" style="margin-top:12px">
+          <div class="skill card fade-up">
+            <h4>Video Editing</h4>
+            <p style="color:var(--muted)">Cuts, transitions, color grading, short edits for YouTube and social.</p>
+          </div>
+          <div class="skill card fade-up delay-1">
+            <h4>Coding</h4>
+            <p style="color:var(--muted)">HTML, CSS, JavaScript basics — making small websites and projects.</p>
+          </div>
+          <div class="skill card fade-up delay-2">
+            <h4>Cooking</h4>
+            <p style="color:var(--muted)">Simple recipes and experimenting with flavours in free time.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="portfolio" class="card">
+        <h3>Portfolio</h3>
+        <p style="color:var(--muted);margin-top:6px">Some small project examples and sample edits (replace items with your links or thumbnails)</p>
+        <div class="projects" style="margin-top:12px">
+          <div class="project">
+            <div style="height:130px;background:linear-gradient(135deg,var(--accent),transparent);border-radius:8px;margin-bottom:8px"></div>
+            <h4>Video Edit — Gaming Highlight</h4>
+            <p style="color:var(--muted);font-size:13px;margin:6px 0">Short highlight edit with effects and transitions.</p>
+          </div>
+          <div class="project">
+            <div style="height:130px;background:linear-gradient(135deg,#5fd3ff,transparent);border-radius:8px;margin-bottom:8px"></div>
+            <h4>Mini Website — Portfolio</h4>
+            <p style="color:var(--muted);font-size:13px;margin:6px 0">Personal portfolio made in HTML/CSS/JS.</p>
+          </div>
+          <div class="project">
+            <div style="height:130px;background:linear-gradient(135deg,#b57cff,transparent);border-radius:8px;margin-bottom:8px"></div>
+            <h4>Graphic Design — Poster</h4>
+            <p style="color:var(--muted);font-size:13px;margin:6px 0">Poster and thumbnail design examples.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="card">
+        <h3>Contact</h3>
+        <p style="color:var(--muted)">Add your phone number or social links here — below is a simple placeholder contact form (local only).</p>
+        <form onsubmit="event.preventDefault();alert('Contact form demo — add your email or link here!')" style="margin-top:12px">
+          <input placeholder="Your name" style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;margin-bottom:8px">
+          <input placeholder="Your message" style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;margin-bottom:8px">
+          <button class="btn btn-primary" type="submit">Send</button>
+        </form>
+      </section>
+
+      <footer>
+        <div>Made with ♥ by Yubaraj — Mapya Dudhkoshi • Replace with your socials</div>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // typing effect
+    const words = ['Coder','Video Editor','Designer','Photographer','Gamer'];
+    let i = 0, j = 0, current = '', isDeleting = false;
+    const el = document.getElementById('typing');
+    function type(){
+      const word = words[i % words.length];
+      if(!isDeleting){ current = word.slice(0, ++j); }
+      else{ current = word.slice(0, --j); }
+      el.textContent = current;
+      if(!isDeleting && current === word){ isDeleting = true; setTimeout(type,900); }
+      else if(isDeleting && current === ''){ isDeleting=false; i++; j=0; setTimeout(type,300); }
+      else{ setTimeout(type, isDeleting?60:120); }
+    }
+    type();
+
+    // simple particle generator
+    const wrap = document.getElementById('particles');
+    const colors = ['#7c5cff','#5fd3ff','#ff7ab6','#ffd57a'];
+    for(let p=0;p<18;p++){
+      const d = document.createElement('div');
+      d.className='particle';
+      const size = Math.random()*140 + 20;
+      d.style.width = size+'px'; d.style.height = size+'px';
+      d.style.left = Math.random()*100+'%'; d.style.top = Math.random()*100+'%';
+      d.style.background = colors[Math.floor(Math.random()*colors.length)];
+      d.style.transform = `translate(-50%,-50%)`; d.style.opacity = 0.04 + Math.random()*0.08;
+      d.style.animation = `float ${6+Math.random()*8}s ease-in-out ${Math.random()*3}s infinite`;
+      wrap.appendChild(d);
+    }
+    const style = document.createElement('style');
+    style.innerHTML = `@keyframes float{0%{transform:translate(-50%,-50%) translateY(0)}50%{transform:translate(-50%,-50%) translateY(-18px)}100%{transform:translate(-50%,-50%) translateY(0)}}`;
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>
